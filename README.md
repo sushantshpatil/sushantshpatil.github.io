@@ -50,3 +50,4 @@ Every push to `main` redeploys the site. You can delete `.github/` if you use Ve
 
 Once the site is live, follow the current instructions at https://github.com/is-a-dev/register.
 You request the name with a pull request and maintainers review it.
+ 
