@@ -20,7 +20,7 @@ export function Sidebar() {
         top: 0,
         alignSelf: 'start',
         height: { xs: 'auto', md: '100vh' },
-        overflowY: 'auto',
+        overflowY: { xs: 'visible', md: 'auto' },
         display: 'flex',
         flexDirection: 'column',
         gap: { xs: 1.5, md: 2.5 },
