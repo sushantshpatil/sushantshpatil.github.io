@@ -1,29 +1,77 @@
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
+import Link from '@mui/material/Link'
+import Typography from '@mui/material/Typography'
+import DownloadIcon from '@mui/icons-material/Download'
+import EmailIcon from '@mui/icons-material/Email'
+import LinkedInIcon from '@mui/icons-material/LinkedIn'
+import PhoneIcon from '@mui/icons-material/Phone'
 import { person } from '../data'
 import photo from '../assets/sushant.jpg'
 import resume from '../assets/Sushant_Patil_Resume.pdf?url'
 
 export function Sidebar() {
   return (
-    <header className="sidebar">
-      <div className="id-block">
-        <img src={photo} width={220} height={289} alt="Portrait of Sushant Patil" />
+    <Box
+      component="header"
+      className="sidebar"
+      sx={{
+        position: 'sticky', top: 0, alignSelf: 'start', height: '100vh', overflowY: 'auto',
+        display: 'flex', flexDirection: 'column', gap: 2.5,
+        p: '2.5rem 2rem', bgcolor: 'secondary.main', color: '#fff',
+        '& :focus-visible': { outlineColor: 'primary.light' },
+      }}
+    >
+      <Box className="id-block">
+        <Box
+          component="img"
+          src={photo}
+          alt="Portrait of Sushant Patil"
+          width={220}
+          height={289}
+          sx={{ width: 150, height: 'auto', borderBottom: '6px solid', borderColor: 'primary.light', mb: 1.5 }}
+        />
         <div>
-          <h1>{person.name}</h1>
-          <p>{person.title}</p>
-          <p className="soft">{person.location}</p>
+          <Typography variant="h1" sx={{ fontSize: '2.7rem', color: '#fff', mb: 0.5 }}>
+            {person.name}
+          </Typography>
+          <Typography sx={{ color: 'primary.light', fontWeight: 600 }}>{person.title}</Typography>
+          <Typography sx={{ color: '#c9d3e0' }}>{person.location}</Typography>
         </div>
-      </div>
-      <nav aria-label="Main">
-        <a href="#career">Career</a>
-        <a href="#experience">Experience</a>
-        <a href="#background">Background</a>
-      </nav>
-      <div className="contact">
-        <a className="button" href={resume} download="Sushant_Patil_Resume.pdf">Download resume</a>
-        <a href={`mailto:${person.email}`}>{person.email}</a>
-        <a href={person.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/sushantshpatil</a>
-        {person.phone && <a href={`tel:${person.phone.replace(/\s/g, '')}`}>{person.phone}</a>}
-      </div>
-    </header>
+      </Box>
+
+      <Box component="nav" aria-label="Main" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.4 }}>
+        <Link href="#career" underline="none" sx={{ color: '#fff', fontFamily: '"Zilla Slab", Georgia, serif', fontSize: '1.25rem', '&:hover': { color: 'primary.light' } }}>Career</Link>
+        <Link href="#experience" underline="none" sx={{ color: '#fff', fontFamily: '"Zilla Slab", Georgia, serif', fontSize: '1.25rem', '&:hover': { color: 'primary.light' } }}>Experience</Link>
+        <Link href="#background" underline="none" sx={{ color: '#fff', fontFamily: '"Zilla Slab", Georgia, serif', fontSize: '1.25rem', '&:hover': { color: 'primary.light' } }}>Background</Link>
+      </Box>
+
+      <Box className="contact" sx={{ mt: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.6 }}>
+        <Button
+          variant="contained"
+          startIcon={<DownloadIcon />}
+          href={resume}
+          download="Sushant_Patil_Resume.pdf"
+          sx={{
+            bgcolor: 'primary.light', color: 'secondary.main', fontWeight: 600,
+            fontSize: '1rem', px: 1.5, py: 0.8, mb: 0.5, borderRadius: 0,
+            '&:hover': { bgcolor: '#fff' },
+          }}
+        >
+          Download resume
+        </Button>
+        <Link href={`mailto:${person.email}`} underline="hover" sx={{ color: '#fff', display: 'flex', alignItems: 'center', gap: 0.8, fontSize: '0.95rem' }}>
+          <EmailIcon fontSize="small" /> {person.email}
+        </Link>
+        <Link href={person.linkedin} target="_blank" rel="noreferrer" underline="hover" sx={{ color: '#fff', display: 'flex', alignItems: 'center', gap: 0.8, fontSize: '0.95rem' }}>
+          <LinkedInIcon fontSize="small" /> linkedin.com/in/sushantshpatil
+        </Link>
+        {person.phone && (
+          <Link href={`tel:${person.phone.replace(/\s/g, '')}`} underline="hover" sx={{ color: '#fff', display: 'flex', alignItems: 'center', gap: 0.8, fontSize: '0.95rem' }}>
+            <PhoneIcon fontSize="small" /> {person.phone}
+          </Link>
+        )}
+      </Box>
+    </Box>
   )
 }
