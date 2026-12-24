@@ -16,23 +16,44 @@ export function Sidebar() {
       component="header"
       className="sidebar"
       sx={{
-        position: 'sticky', top: 0, alignSelf: 'start', height: '100vh', overflowY: 'auto',
-        display: 'flex', flexDirection: 'column', gap: 2.5,
-        p: '2.5rem 2rem', bgcolor: 'secondary.main', color: '#fff',
+        position: { xs: 'static', md: 'sticky' },
+        top: 0,
+        alignSelf: 'start',
+        height: { xs: 'auto', md: '100vh' },
+        overflowY: 'auto',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: { xs: 1.5, md: 2.5 },
+        p: { xs: '1.5rem 1.25rem', md: '2.5rem 2rem' },
+        bgcolor: 'secondary.main',
+        color: '#fff',
         '& :focus-visible': { outlineColor: 'primary.light' },
       }}
     >
-      <Box className="id-block">
+      <Box
+        className="id-block"
+        sx={{
+          display: { xs: 'flex', md: 'block' },
+          gap: { xs: 1.5, md: 0 },
+          alignItems: { xs: 'center', md: 'stretch' },
+        }}
+      >
         <Box
           component="img"
           src={photo}
           alt="Portrait of Sushant Patil"
           width={220}
           height={289}
-          sx={{ width: 150, height: 'auto', borderBottom: '6px solid', borderColor: 'primary.light', mb: 1.5 }}
+          sx={{
+            width: { xs: 104, md: 150 },
+            height: 'auto',
+            borderBottom: '6px solid',
+            borderColor: 'primary.light',
+            mb: { xs: 0, md: 1.5 },
+          }}
         />
         <div>
-          <Typography variant="h1" sx={{ fontSize: '2.7rem', color: '#fff', mb: 0.5 }}>
+          <Typography variant="h1" sx={{ fontSize: { xs: '2.1rem', md: '2.7rem' }, color: '#fff', mb: 0.5 }}>
             {person.name}
           </Typography>
           <Typography sx={{ color: 'primary.light', fontWeight: 600 }}>{person.title}</Typography>
@@ -40,13 +61,22 @@ export function Sidebar() {
         </div>
       </Box>
 
-      <Box component="nav" aria-label="Main" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.4 }}>
+      <Box
+        component="nav"
+        aria-label="Main"
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'row', md: 'column' },
+          alignItems: 'flex-start',
+          gap: { xs: 1.5, md: 0.4 },
+        }}
+      >
         <Link href="#career" underline="none" sx={{ color: '#fff', fontFamily: '"Zilla Slab", Georgia, serif', fontSize: '1.25rem', '&:hover': { color: 'primary.light' } }}>Career</Link>
         <Link href="#experience" underline="none" sx={{ color: '#fff', fontFamily: '"Zilla Slab", Georgia, serif', fontSize: '1.25rem', '&:hover': { color: 'primary.light' } }}>Experience</Link>
         <Link href="#background" underline="none" sx={{ color: '#fff', fontFamily: '"Zilla Slab", Georgia, serif', fontSize: '1.25rem', '&:hover': { color: 'primary.light' } }}>Background</Link>
       </Box>
 
-      <Box className="contact" sx={{ mt: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.6 }}>
+      <Box className="contact" sx={{ mt: { xs: 0, md: 'auto' }, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.6 }}>
         <Button
           variant="contained"
           startIcon={<DownloadIcon />}

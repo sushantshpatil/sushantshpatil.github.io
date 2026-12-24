@@ -1,7 +1,6 @@
 import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
 import Button from '@mui/material/Button'
-
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
 import { roles, skillGroups } from '../data'
@@ -18,11 +17,30 @@ export function Experience({ skill, onSkill }: Props) {
 
   return (
     <Box component="section" id="experience" sx={{ pt: 4.5 }}>
-      <Paper elevation={0} sx={{ bgcolor: 'background.paper', p: '1.8rem 2rem', borderRadius: 1 }}>
+      <Paper
+        elevation={0}
+        sx={{
+          bgcolor: 'background.paper',
+          p: { xs: '1.8rem 1.25rem', sm: '1.8rem 2rem' },
+          mx: { xs: '-1.25rem', sm: 0 },
+          borderRadius: 1,
+        }}
+      >
         <Typography variant="h2">Skills</Typography>
         <Typography variant="body2" sx={{ mt: 0.3 }}>Choose a skill to see where I used it.</Typography>
         {skillGroups.map((g) => (
-          <Box key={g.name} role="group" aria-label={g.name} sx={{ display: 'grid', gridTemplateColumns: '10rem minmax(0, 1fr)', gap: '0.4rem 1rem', mt: 1, alignItems: 'baseline' }}>
+          <Box
+            key={g.name}
+            role="group"
+            aria-label={g.name}
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: '10rem minmax(0, 1fr)' },
+              gap: '0.4rem 1rem',
+              mt: 1,
+              alignItems: 'baseline',
+            }}
+          >
             <Typography variant="h3">{g.name}</Typography>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.4 }}>
               {g.skills.map((s) => (
@@ -64,7 +82,19 @@ export function Experience({ skill, onSkill }: Props) {
           <Box key={e} sx={{ mt: 2.5 }}>
             <Typography variant="h3" sx={{ bgcolor: 'secondary.main', color: '#fff', p: '0.5rem 1rem 0.35rem' }}>{e}</Typography>
             {shown.filter((r) => r.employer === e).map((r) => (
-              <Box key={r.id} component="article" id={r.id} tabIndex={-1} sx={{ display: 'grid', gridTemplateColumns: '10rem minmax(0, 1fr)', gap: '0.2rem 1.5rem', py: 2, scrollMarginTop: '0.5rem' }}>
+              <Box
+                key={r.id}
+                component="article"
+                id={r.id}
+                tabIndex={-1}
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', sm: '10rem minmax(0, 1fr)' },
+                  gap: { xs: '0.2rem 0', sm: '0.2rem 1.5rem' },
+                  py: 2,
+                  scrollMarginTop: '0.5rem',
+                }}
+              >
                 <Typography variant="body2">{range(r)}</Typography>
                 <div>
                   <Typography variant="h4">{r.product}</Typography>
@@ -78,7 +108,6 @@ export function Experience({ skill, onSkill }: Props) {
                     ))}
                   </Box>
                 </div>
-
               </Box>
             ))}
           </Box>
