@@ -1,0 +1,127 @@
+:root {
+  --navy: #1b2a41;
+  --teal: #0b766f;
+  --teal-light: #7fd6cd;
+  --mist: #e3eef0;
+  --text: #223047;
+  --quiet: #55637a;
+  --rule: #cfdadf;
+  --slab: 'Zilla Slab', Georgia, serif;
+  font-family: Hind, system-ui, sans-serif;
+  font-size: 106.25%;
+  line-height: 1.55;
+  color: var(--text);
+  background: #fff;
+  scroll-behavior: smooth;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+h1, h2, h4 { font-family: var(--slab); font-weight: 600; line-height: 1.12; color: var(--navy); }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.2em; }
+img { display: block; }
+ul { padding-left: 1.1rem; }
+li::marker { color: var(--teal); }
+li + li { margin-top: 0.35rem; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+article:focus { outline: none; }
+.textlink { background: none; border: 0; padding: 0.2rem 0; color: var(--teal); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.when { color: var(--quiet); }
+
+.page { display: grid; grid-template-columns: 340px minmax(0, 1fr); }
+main { padding: 0 clamp(1.25rem, 5vw, 5rem); max-width: 1120px; }
+
+/* Profile panel */
+.sidebar {
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2rem;
+  padding: 2.5rem 2rem; background: var(--navy); color: #fff;
+}
+.sidebar :focus-visible { outline-color: var(--teal-light); }
+.sidebar img { width: 150px; height: auto; border-bottom: 6px solid var(--teal-light); margin-bottom: 1.5rem; }
+h1 { font-size: 2.7rem; color: #fff; margin-bottom: 0.5rem; }
+.id-block p { color: var(--teal-light); font-weight: 600; }
+.id-block .soft { color: #c9d3e0; font-weight: 400; }
+nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+nav a { font-family: var(--slab); font-size: 1.25rem; text-decoration: none; padding: 0.1rem 0; }
+nav a:hover { color: var(--teal-light); }
+.contact { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.95rem; }
+.button { background: var(--teal-light); color: var(--navy); font-weight: 600; font-size: 1rem; text-decoration: none; padding: 0.65rem 1.2rem 0.5rem; margin-bottom: 0.6rem; }
+.button:hover { background: #fff; }
+
+/* Career timeline */
+.career { padding-top: 3.5rem; }
+.intro { font-family: var(--slab); font-weight: 500; font-size: clamp(1.45rem, 2.5vw, 2.05rem); line-height: 1.3; color: var(--navy); max-width: 46rem; text-wrap: pretty; }
+.strip { display: flex; gap: 3px; margin-top: 2.8rem; }
+.strip button {
+  flex: 1 1 0; min-width: min(66px, (100% - 24px) / 9); height: 58px; border: 0; padding: 0.3rem 0.5rem;
+  background: var(--mist); color: var(--navy); text-align: left; font-size: 0.9rem;
+  border-top: 5px solid #8fb9bb;
+}
+/* Names that don't fit end in three dots; the full name shows on hover and below the timeline */
+.strip span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strip button:hover { background: #cfe3e5; }
+.strip button[aria-pressed='true'] { background: var(--teal); border-color: var(--navy); color: #fff; }
+.strip-note { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; color: var(--quiet); font-size: 0.95rem; }
+.now { margin-top: 1.8rem; min-height: 9.5rem; }
+.now h2 { font-size: 1.6rem; }
+.now p + p { margin-top: 0.4rem; }
+
+/* Skills and experience */
+.experience { padding-top: 3.5rem; }
+.skills { background: var(--mist); padding: 1.8rem 2rem; }
+.skills > p, .count { color: var(--quiet); margin-top: 0.2rem; }
+.group { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.4rem 1rem; margin-top: 0.8rem; align-items: baseline; }
+.group > div { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.group button { background: #fff; border: 1px solid #7d95a0; border-radius: 3px; padding: 0.25rem 0.6rem 0.12rem; font-size: 0.93rem; }
+.group button:hover { border-color: var(--teal); color: var(--teal); }
+.group button[aria-pressed='true'] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.roles { padding-top: 3.5rem; }
+.employer { margin-top: 2rem; }
+.employer > h3 { background: var(--navy); color: #fff; padding: 0.5rem 1rem 0.35rem; }
+article { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 0.2rem 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 0.5rem; }
+article h4 { font-size: 1.45rem; }
+article .title { color: var(--teal); font-weight: 600; }
+article ul { margin-top: 0.6rem; max-width: 40rem; }
+
+/* Background */
+.background { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding-block: 4rem 5rem; }
+.background h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+.background h2.second { margin-top: 2rem; }
+.item + .item { margin-top: 1rem; }
+.item p { color: var(--quiet); }
+.id { font-size: 0.85rem; overflow-wrap: anywhere; }
+.languages { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; }
+.languages small { color: var(--quiet); }
+
+@media (max-width: 960px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: static; height: auto; gap: 1.5rem; padding: 1.5rem 1.25rem; }
+  .id-block { display: flex; gap: 1.2rem; align-items: center; }
+  .sidebar img { width: 104px; margin: 0; }
+  h1 { font-size: 2.1rem; }
+  nav { flex-direction: row; gap: 1.5rem; }
+  .contact { margin: 0; }
+  .career { padding-top: 2.2rem; }
+  .background { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .group, article { grid-template-columns: 1fr; }
+  .skills { margin-inline: -1.25rem; padding-inline: 1.25rem; }
+  .now { min-height: 12rem; }
+  .strip { gap: 2px; }
+  .strip button { padding-inline: 3px; font-size: 0.75rem; }
+}
+@media (max-height: 760px) and (min-width: 961px) {
+  .sidebar { gap: 1.2rem; padding-block: 1.5rem; }
+  .sidebar img { width: 110px; margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+@media print {
+  .page { display: block; }
+  .sidebar { position: static; height: auto; background: none; color: #000; }
+  h1, .id-block p, .id-block .soft { color: #000; }
+  nav, .button, .strip, .strip-note, .now, .skills { display: none; }
+}

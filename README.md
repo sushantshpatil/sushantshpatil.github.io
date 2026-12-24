@@ -1,71 +1,52 @@
-# Getting Started with Create React App
+# Sushant Patil: portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React + TypeScript, built with Vite.
 
-## Available Scripts
+## Run it on your computer
 
-In the project directory, you can run:
+You need Node.js 22 or newer.
 
-### `npm start`
+    npm install
+    npm run dev
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+`npm run build` puts the finished site in `dist/`.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Change the content
 
-### `npm test`
+- Text, roles and skills: `src/data.ts`
+- Colours: the variables at the top of `src/styles.css`
+- Photo: `src/assets/sushant.jpg`
+- Resume behind the download button: `src/assets/Sushant_Patil_Resume.pdf`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The phone number isn't shown on the page. To show it, set `phone` in `src/data.ts`.
 
-### `npm run build`
+## Put it on GitHub first
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create an empty repository on github.com, then in this folder:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+    git init
+    git add .
+    git commit -m "Portfolio site"
+    git branch -M main
+    git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+    git push -u origin main
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Option 1: Vercel (free .vercel.app address)
 
-### `npm run eject`
+1. Sign in at vercel.com with GitHub, on the Hobby plan.
+2. Add New > Project, then import the repository.
+3. Vercel detects Vite. Keep the defaults (build `npm run build`, output `dist`) and select Deploy.
+4. To change the address, open the project's Settings > Domains and edit the .vercel.app name.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Every push to `main` redeploys the site. You can delete `.github/` if you use Vercel.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Option 2: GitHub Pages (free .github.io address)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+1. Name the repository `YOUR-USERNAME.github.io` to get the address without a subfolder.
+2. In the repository, open Settings > Pages and set Source to "GitHub Actions".
+3. Push to `main`, or run the workflow again from the Actions tab.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Optional: a free .is-a.dev address
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-"# profile" 
+Once the site is live, follow the current instructions at https://github.com/is-a-dev/register.
+You request the name with a pull request and maintainers review it.
