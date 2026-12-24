@@ -1,6 +1,14 @@
 # Sushant Patil: portfolio
 
-React + TypeScript, built with Vite.
+Personal portfolio site built with React, TypeScript, Material UI and Vite.
+
+## Tech stack
+
+- React 19 + TypeScript
+- Material UI (MUI) with a custom theme
+- MUI Icons
+- Vite
+- GitHub Pages for deployment
 
 ## Run it on your computer
 
@@ -14,40 +22,41 @@ You need Node.js 22 or newer.
 ## Change the content
 
 - Text, roles and skills: `src/data.ts`
-- Colours: the variables at the top of `src/styles.css`
+- Theme colours: `src/theme.ts`
+- Base CSS: `src/styles.css`
 - Photo: `src/assets/sushant.jpg`
 - Resume behind the download button: `src/assets/Sushant_Patil_Resume.pdf`
 
 The phone number isn't shown on the page. To show it, set `phone` in `src/data.ts`.
 
-## Put it on GitHub first
+## Project structure
 
-Create an empty repository on github.com, then in this folder:
+    src/
+    ├── theme.ts              # MUI theme (palette, typography, breakpoints)
+    ├── App.tsx               # Root layout (responsive grid)
+    ├── main.tsx              # Entry point (ThemeProvider, CssBaseline)
+    ├── data.ts               # All site content
+    ├── dates.ts              # Date formatting helpers
+    ├── styles.css            # Base resets and print styles
+    ├── assets/               # Photo and resume PDF
+    └── components/
+        ├── Sidebar.tsx       # Profile panel with photo, nav and contact links
+        ├── Career.tsx        # Intro, interactive timeline and role card
+        ├── Experience.tsx    # Skill chips (filterable) and role history
+        └── Background.tsx    # Leadership, certifications, education, languages
 
-    git init
-    git add .
-    git commit -m "Portfolio site"
-    git branch -M main
-    git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-    git push -u origin main
+## Deployment
 
-## Option 1: Vercel (free .vercel.app address)
+### GitHub Pages
 
-1. Sign in at vercel.com with GitHub, on the Hobby plan.
-2. Add New > Project, then import the repository.
-3. Vercel detects Vite. Keep the defaults (build `npm run build`, output `dist`) and select Deploy.
-4. To change the address, open the project's Settings > Domains and edit the .vercel.app name.
-
-Every push to `main` redeploys the site. You can delete `.github/` if you use Vercel.
-
-## Option 2: GitHub Pages (free .github.io address)
-
-1. Name the repository `YOUR-USERNAME.github.io` to get the address without a subfolder.
+1. Name the repository `YOUR-USERNAME.github.io` to get the root address.
 2. In the repository, open Settings > Pages and set Source to "GitHub Actions".
 3. Push to `main`, or run the workflow again from the Actions tab.
 
-## Optional: a free .is-a.dev address
+### Vercel (alternative)
 
-Once the site is live, follow the current instructions at https://github.com/is-a-dev/register.
-You request the name with a pull request and maintainers review it.
- 
+1. Sign in at vercel.com with GitHub, on the Hobby plan.
+2. Add New > Project, then import the repository.
+3. Vercel detects Vite. Keep the defaults and select Deploy.
+
+Every push to `main` redeploys the site automatically.
