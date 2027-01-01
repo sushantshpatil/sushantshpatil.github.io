@@ -43,8 +43,9 @@ export const roles: Role[] = [
       'Built report generation with CSV export for candidate, report and batch results.',
       'Built the UI with Material UI and custom themes, and delivered the application as a white-labelled product.',
       'Use Claude Code and Claude AI as part of the development workflow.',
+      'Wrote unit and component tests with Jest, Vitest and React Testing Library.',
     ],
-    skills: ['Next.js', 'React JS', 'TypeScript', 'Node.js', 'Material UI', 'Claude Code', 'Claude AI'],
+    skills: ['Next.js', 'React JS', 'TypeScript', 'Node.js', 'Material UI', 'React Testing Library', 'Jest', 'Vitest', 'Claude Code', 'Claude AI'],
   },
   {
     id: 'ev',
@@ -60,8 +61,9 @@ export const roles: Role[] = [
       'Developed the application in React JS with TypeScript.',
       'Introduced Tailwind CSS to the project.',
       'Defined schemas and validation with zod and react-hook-form.',
+      'Tested UI components with Jest, Vitest and React Testing Library.',
     ],
-    skills: ['React JS', 'TypeScript', 'Tailwind CSS', 'zod', 'react-hook-form', 'Role-based access control', 'Bitbucket', 'JIRA'],
+    skills: ['React JS', 'TypeScript', 'Tailwind CSS', 'zod', 'react-hook-form', 'React Testing Library', 'Jest', 'Vitest', 'Role-based access control', 'Bitbucket', 'JIRA'],
   },
   {
     id: 'crowdfunding',
@@ -177,6 +179,7 @@ export const skillGroups: { name: string; skills: string[] }[] = [
   { name: 'Front end', skills: ['React JS', 'Next.js', 'TypeScript', 'React Native', 'Material UI', 'Tailwind CSS', 'Bootstrap', 'react-hook-form', 'zod'] },
   { name: 'Back end and data', skills: ['Node.js', 'Django', 'PostgreSQL', 'Firebase'] },
   { name: 'Cloud and DevOps', skills: ['Bitbucket Pipelines', 'Azure Pipelines', 'AWS S3'] },
+  { name: 'Testing', skills: ['React Testing Library', 'Jest', 'Vitest'] },
   { name: 'Tools', skills: ['Bitbucket', 'GitHub', 'JIRA', 'Google Analytics', 'Claude Code', 'Claude AI'] },
   { name: 'Other', skills: ['Role-based access control', 'Biometric authentication', 'Push notifications', 'VBA', 'SMTP'] },
 ]
